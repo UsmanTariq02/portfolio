@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 215 37% 98%;
+  --fg: 223 29% 12%;
+  --muted: 220 14% 90%;
+  --accent: 172 96% 44%;
+  --border: 218 16% 82%;
+  --card: 0 0% 100%;
+  --success: 144 60% 38%;
+}
+
+.dark {
+  --bg: 226 29% 8%;
+  --fg: 210 40% 96%;
+  --muted: 223 18% 24%;
+  --accent: 172 96% 44%;
+  --border: 220 17% 20%;
+  --card: 223 24% 13%;
+  --success: 145 65% 56%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 10%, hsl(var(--accent) / 0.09), transparent 32%),
+    radial-gradient(circle at 80% 20%, hsl(194 92% 62% / 0.1), transparent 36%),
+    hsl(var(--bg));
+  color: hsl(var(--fg));
+  font-family: "Manrope", "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", "Manrope", "Inter", "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: hsl(var(--accent) / 0.35);
+  color: hsl(var(--fg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button,
+  input,
+  textarea {
+    cursor: none;
+  }
+}
